@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
+
+/* Colours that change with the mode. */
+:root {
+  color-scheme: only light;
+  --page: #fff;
+  --ink: #10142a;
+  --soft: #565d78;
+  --line: #dfe4f3;
+  --brand: #2952f5;
+  --panel: #2952f5;
+  --field: #1d3fd0;
+}
+:root[data-mode='dark'] {
+  color-scheme: only dark;
+  --page: #0b0e1a;
+  --ink: #f1f3ff;
+  --soft: #a9b1cf;
+  --line: #272d47;
+  --brand: #7090ff;
+  --panel: #2347d9;
+  --field: #1a38b4;
+}
+
+@theme inline {
+  --font-sans: 'Figtree Variable', 'Segoe UI', sans-serif;
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-panel: var(--panel);
+  --color-field: var(--field);
+  --color-coral: #ff6a4d;
+  --color-night: #10142a;
+  --animate-belt: belt 70s linear infinite;
+  --animate-travel: travel 7s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  @keyframes travel {
+    0% { left: 0; opacity: 0; }
+    6%, 88% { opacity: 1; }
+    94%, 100% { left: 100%; opacity: 0; }
+  }
+  @keyframes belt {
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-page font-sans text-lg/relaxed text-ink antialiased; overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-coral); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@utility gutter { padding-inline: max(4vw, 18px); }
+@utility link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@utility figure-xl {
+  font-size: clamp(46px, 7.6vw, 124px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
